@@ -64,6 +64,8 @@ const PETALS = [
   { left: '90%', dur: '19s', delay: '-7s', drift: '-40px', lotus: false },
 ]
 
+const ICONS_URL = `${import.meta.env.BASE_URL}icons.svg`
+
 function App() {
   const [count, setCount] = useState(0)
   const [theme, setTheme] = useState('crimson')
@@ -219,7 +221,7 @@ function App() {
       <section id="next-steps">
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
+            <use href={`${ICONS_URL}#documentation-icon`}></use>
           </svg>
           <h2>Tài liệu (Documentation)</h2>
           <p>Giải đáp mọi thắc mắc về Vite &amp; React</p>
@@ -240,7 +242,7 @@ function App() {
         </div>
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
+            <use href={`${ICONS_URL}#social-icon`}></use>
           </svg>
           <h2>Kết nối (Connect with us)</h2>
           <p>Tham gia cộng đồng lập trình Vite</p>
@@ -252,7 +254,7 @@ function App() {
                   role="presentation"
                   aria-hidden="true"
                 >
-                  <use href="/icons.svg#github-icon"></use>
+                  <use href={`${ICONS_URL}#github-icon`}></use>
                 </svg>
                 GitHub
               </a>
@@ -264,7 +266,7 @@ function App() {
                   role="presentation"
                   aria-hidden="true"
                 >
-                  <use href="/icons.svg#discord-icon"></use>
+                  <use href={`${ICONS_URL}#discord-icon`}></use>
                 </svg>
                 Discord
               </a>
@@ -276,7 +278,7 @@ function App() {
                   role="presentation"
                   aria-hidden="true"
                 >
-                  <use href="/icons.svg#x-icon"></use>
+                  <use href={`${ICONS_URL}#x-icon`}></use>
                 </svg>
                 X.com
               </a>
@@ -288,7 +290,7 @@ function App() {
                   role="presentation"
                   aria-hidden="true"
                 >
-                  <use href="/icons.svg#bluesky-icon"></use>
+                  <use href={`${ICONS_URL}#bluesky-icon`}></use>
                 </svg>
                 Bluesky
               </a>
