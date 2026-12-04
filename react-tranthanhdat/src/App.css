@@ -1,0 +1,801 @@
+/* ==========================================================================
+   Khung Sơn Mài Truyền Thống Việt Nam
+   ========================================================================== */
+
+.vn-shell {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(162, 22, 32, 0.34), transparent 52%),
+    var(--bg);
+  border-inline: 1px solid var(--border);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+[data-theme='parchment'] .vn-shell {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(212, 150, 30, 0.14), transparent 55%),
+    var(--bg);
+  box-shadow: 0 0 50px rgba(102, 48, 22, 0.14);
+}
+
+/* Dải viền hoa văn hồi văn (trên & dưới) */
+.fretwork-bar {
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-bright) 50%, var(--gold) 80%, transparent)
+      top / 100% 2px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--border-strong) 0 10px,
+      transparent 10px 16px
+    )
+      center / 100% 3px no-repeat,
+    linear-gradient(90deg, transparent, var(--border-strong) 25%, var(--gold) 50%, var(--border-strong) 75%, transparent)
+      bottom / 100% 1px no-repeat;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* Bốn góc hoa văn cổ điển */
+.corner-ornament {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-ornament.tl {
+  top: 16px;
+  left: 14px;
+}
+
+.corner-ornament.tr {
+  top: 16px;
+  right: 14px;
+  transform: scaleX(-1);
+}
+
+.corner-ornament.bl {
+  bottom: 16px;
+  left: 14px;
+  transform: scaleY(-1);
+}
+
+.corner-ornament.br {
+  bottom: 16px;
+  right: 14px;
+  transform: scale(-1);
+}
+
+/* Cánh hoa mai rơi nhẹ trang trí nền */
+.petals-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 11px;
+  height: 11px;
+  border-radius: 70% 15% 70% 15%;
+  background: radial-gradient(circle at 35% 35%, #fff0a8, #f2b738 75%);
+  opacity: 0;
+  animation: petalFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+.petal.lotus-petal {
+  background: radial-gradient(circle at 35% 35%, #ffd6e2, #e97598 78%);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(var(--drift, 45px), 920px, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Thanh đầu trang & Nút chuyển phong cách
+   ========================================================================== */
+
+.vn-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 64px 8px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    padding: 16px 24px 6px;
+    justify-content: center;
+  }
+}
+
+.heritage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-theme='parchment'] .heritage-pill {
+  color: var(--crimson);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold-bright);
+    box-shadow: var(--shadow);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe58f, #b91c1c);
+  border: 1px solid var(--gold);
+}
+
+[data-theme='parchment'] .theme-dot {
+  background: radial-gradient(circle at 35% 35%, #fff8e7, #c94a6e);
+}
+
+/* ==========================================================================
+   Phần Hero chính (Lồng đèn Hội An + Trống Đồng + Tên TRẦN THANH ĐẠT)
+   ========================================================================== */
+
+#center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  place-content: center;
+  place-items: center;
+  padding: 20px 32px 38px;
+  flex-grow: 1;
+
+  @media (max-width: 768px) {
+    padding: 18px 20px 28px;
+    gap: 16px;
+  }
+}
+
+/* Đèn lồng Hội An treo hai bên */
+.lantern-wrap {
+  position: absolute;
+  top: -8px;
+  width: 86px;
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 12px 24px rgba(245, 165, 36, 0.26));
+
+  &.left {
+    left: 48px;
+    animation: lanternSway 5.5s ease-in-out infinite;
+  }
+
+  &.right {
+    right: 48px;
+    animation: lanternSway 6.2s ease-in-out -1.8s infinite;
+  }
+
+  @media (max-width: 960px) {
+    width: 64px;
+    &.left {
+      left: 16px;
+    }
+    &.right {
+      right: 16px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    width: 46px;
+    opacity: 0.85;
+    &.left {
+      left: 8px;
+    }
+    &.right {
+      right: 8px;
+    }
+  }
+}
+
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+/* Khung Trống Đồng Đông Sơn bao quanh logo React + Vite */
+.hero-medallion {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: grid;
+  place-items: center;
+  margin-top: 6px;
+
+  @media (max-width: 600px) {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+.dong-son-backdrop {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  color: var(--gold);
+  opacity: 0.36;
+  animation: slowSpin 75s linear infinite;
+  pointer-events: none;
+}
+
+[data-theme='parchment'] .dong-son-backdrop {
+  opacity: 0.28;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.medallion-ring {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, rgba(96, 15, 22, 0.92), rgba(26, 5, 8, 0.96));
+  border: 2px solid var(--border-strong);
+  box-shadow:
+    0 0 0 6px rgba(245, 200, 76, 0.08),
+    0 0 38px rgba(245, 190, 60, 0.2),
+    inset 0 0 26px rgba(245, 200, 76, 0.14);
+
+  @media (max-width: 600px) {
+    transform: scale(0.86);
+  }
+}
+
+[data-theme='parchment'] .medallion-ring {
+  background: radial-gradient(circle at 50% 42%, #3a0c11, #1e0508);
+  box-shadow:
+    0 0 0 6px rgba(184, 124, 20, 0.14),
+    0 14px 32px rgba(96, 22, 22, 0.25);
+}
+
+.hero {
+  position: relative;
+  width: 170px;
+  height: 179px;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+    filter: drop-shadow(0 6px 14px rgba(245, 200, 76, 0.22));
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+/* Tiêu đề tên + Ấn triện son */
+.title-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.traditional-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #c62026, #8f1116);
+  border: 2px solid #f5c84c;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 232, 165, 0.35),
+    0 4px 14px rgba(185, 28, 28, 0.45);
+  color: #fff2cc;
+  font-family: var(--heading);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  user-select: none;
+}
+
+.hero-subtitle {
+  color: var(--text);
+  font-size: 15.5px;
+  margin-top: 6px;
+}
+
+/* Nút đếm tương tác & Câu tục ngữ Việt */
+.counter-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.counter {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1.5px solid var(--accent-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 240, 180, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(245, 200, 76, 0.26), inset 0 1px 0 rgba(255, 244, 200, 0.5);
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+  }
+}
+
+.counter-badge {
+  font-family: var(--mono);
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 200, 76, 0.2);
+  border: 1px solid rgba(245, 200, 76, 0.55);
+  color: #fff4cc;
+}
+
+.proverb-ribbon {
+  max-width: 560px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+.proverb-label {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+/* ==========================================================================
+   Đường phân cách Hoa Sen & Họa tiết Vàng Kim
+   ========================================================================== */
+
+.lotus-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 2px 32px;
+  color: var(--gold);
+}
+
+.lotus-divider::before,
+.lotus-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* ==========================================================================
+   Phần Di Sản & Bản Sắc Truyền Thống Việt Nam (4 thẻ tương tác)
+   ========================================================================== */
+
+#heritage {
+  position: relative;
+  z-index: 2;
+  padding: 28px 36px 32px;
+
+  @media (max-width: 768px) {
+    padding: 22px 20px 26px;
+  }
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heritage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow);
+  }
+
+  &.active {
+    border-color: var(--gold);
+    background: var(--bg-card-hover);
+    box-shadow:
+      0 10px 26px -6px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(245, 200, 76, 0.55);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.heritage-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(245, 200, 76, 0.12);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-bright);
+}
+
+[data-theme='parchment'] .heritage-icon-box {
+  background: rgba(158, 27, 34, 0.08);
+  color: var(--crimson);
+}
+
+.heritage-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.heritage-card p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.heritage-spotlight {
+  margin-top: 16px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.spotlight-title {
+  font-family: var(--heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 3px;
+}
+
+[data-theme='parchment'] .spotlight-title {
+  color: var(--crimson);
+}
+
+.spotlight-detail {
+  font-size: 14px;
+  color: var(--text);
+  max-width: 680px;
+}
+
+.spotlight-verse {
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold);
+  padding: 6px 14px;
+  border-left: 2px solid var(--gold);
+  background: rgba(245, 200, 76, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ==========================================================================
+   Phần Tài liệu & Kết nối (Giữ nguyên nội dung gốc, phối màu truyền thống)
+   ========================================================================== */
+
+#next-steps {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 30px 36px;
+
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 14px;
+    width: 24px;
+    height: 24px;
+    color: var(--gold);
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 900px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    background: var(--social-bg);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    padding: 8px 14px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      background: var(--social-hover-bg);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    justify-content: center;
+  }
+}
+
+#social .button-icon {
+  filter: brightness(0) saturate(100%) invert(88%) sepia(28%) saturate(560%) hue-rotate(354deg) brightness(103%) contrast(96%);
+}
+
+[data-theme='parchment'] #social .button-icon {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(55%) saturate(2600%) hue-rotate(344deg) brightness(86%) contrast(98%);
+}
+
+/* ==========================================================================
+   Chân trang Truyền thống Việt Nam
+   ========================================================================== */
+
+.vn-footer {
+  position: relative;
+  z-index: 2;
+  padding: 20px 32px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.vn-footer strong {
+  color: var(--gold-bright);
+  letter-spacing: 0.05em;
+}
+
+[data-theme='parchment'] .vn-footer strong {
+  color: var(--crimson);
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .lantern-wrap,
+  .dong-son-backdrop {
+    animation: none !important;
+  }
+}
