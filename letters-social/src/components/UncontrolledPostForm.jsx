@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { TOPICS } from "../data/posts";
 import {
   AUTHOR_MAX,
   AUTHOR_MIN,
@@ -9,6 +10,7 @@ import {
 
 function UncontrolledPostForm({ onAddPost }) {
   const authorRef = useRef(null);
+  const topicRef = useRef(null);
   const contentRef = useRef(null);
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState("");
@@ -18,6 +20,7 @@ function UncontrolledPostForm({ onAddPost }) {
   function handleSubmit(e) {
     e.preventDefault();
     const rawAuthor = authorRef.current?.value ?? "";
+    const selectedTopic = topicRef.current?.value ?? TOPICS[0];
     const rawContent = contentRef.current?.value ?? "";
     const result = validatePost({ author: rawAuthor, content: rawContent });
 
@@ -29,6 +32,7 @@ function UncontrolledPostForm({ onAddPost }) {
 
     onAddPost({
       author: result.cleanAuthor,
+      topic: selectedTopic,
       content: result.cleanContent,
     });
 
@@ -44,6 +48,7 @@ function UncontrolledPostForm({ onAddPost }) {
 
   function handleReset() {
     if (authorRef.current) authorRef.current.value = "";
+    if (topicRef.current) topicRef.current.value = TOPICS[0];
     if (contentRef.current) contentRef.current.value = "";
     setErrors({});
     setStatusMessage("");
@@ -55,22 +60,37 @@ function UncontrolledPostForm({ onAddPost }) {
         <strong>Uncontrolled (useRef):</strong> DOM giữ giá trị input; không re-render khi đang gõ, chỉ đọc <code>ref.current.value</code> lúc bấm đăng.
       </p>
 
-      <div className="form-group">
-        <div className="label-row">
-          <label htmlFor="uncontrolled-author">Tên tác giả</label>
-          <span className="char-count">
-            {AUTHOR_MIN}–{AUTHOR_MAX} ký tự
-          </span>
+      <div className="form-row-two">
+        <div className="form-group">
+          <div className="label-row">
+            <label htmlFor="uncontrolled-author">Tên tác giả</label>
+            <span className="char-count">
+              {AUTHOR_MIN}–{AUTHOR_MAX} ký tự
+            </span>
+          </div>
+          <input
+            id="uncontrolled-author"
+            type="text"
+            ref={authorRef}
+            defaultValue=""
+            placeholder="Nhập tên tác giả (đọc qua useRef)..."
+            className={errors.author ? "input-error" : ""}
+          />
+          {errors.author && <p className="field-error">{errors.author}</p>}
         </div>
-        <input
-          id="uncontrolled-author"
-          type="text"
-          ref={authorRef}
-          defaultValue=""
-          placeholder="Nhập tên tác giả (đọc qua useRef)..."
-          className={errors.author ? "input-error" : ""}
-        />
-        {errors.author && <p className="field-error">{errors.author}</p>}
+
+        <div className="form-group">
+          <div className="label-row">
+            <label htmlFor="uncontrolled-topic">Chủ đề</label>
+          </div>
+          <select id="uncontrolled-topic" ref={topicRef} defaultValue={TOPICS[0]}>
+            {TOPICS.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="form-group">
