@@ -192,7 +192,6 @@ function App() {
               {reloading ? "Đang tải lại..." : "Tải lại từ API"}
             </button>
           </div>
-          <span className="student-name">🎅 TRẦN THANH ĐẠT</span>
         </div>
 
         {showForm && (

@@ -98,7 +98,7 @@ function PostForm({ onAddPost, sending = false }) {
             value={author}
             onChange={handleAuthorChange}
             disabled={sending}
-            placeholder={`VD: Trần Thanh Đạt (${AUTHOR_MIN}-${AUTHOR_MAX} ký tự)`}
+            placeholder={`Nhập tên tác giả (${AUTHOR_MIN}-${AUTHOR_MAX} ký tự)`}
             className={errors.author ? "input-error" : ""}
           />
           {errors.author && <p className="field-error">{errors.author}</p>}

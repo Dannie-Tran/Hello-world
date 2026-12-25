@@ -37,7 +37,7 @@ function Footer() {
         {feedbackError && <p className="field-error footer-msg">{feedbackError}</p>}
         {feedbackNotice && <p className="form-success footer-msg">{feedbackNotice}</p>}
         <p className="footer-copy">
-          ❄ © 2026 | Letters Social Mini — TRẦN THANH ĐẠT · Merry Christmas ❄
+          ❄ © 2026 | Letters Social Mini · Merry Christmas ❄
         </p>
       </div>
     </footer>
