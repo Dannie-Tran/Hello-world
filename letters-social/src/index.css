@@ -199,6 +199,70 @@ body {
 .btn-secondary:hover {
   background: #cbd5e1;
 }
+.btn-outline {
+  background: white;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+.btn-outline:hover {
+  background: #eff6ff;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.api-status {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.api-error {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.source-summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+.source-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.chip-local {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.chip-api {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+.chip-muted {
+  background: #fefce8;
+  color: #a16207;
+  border: 1px solid #fde68a;
+}
 
 .form-success {
   margin: 2px 0 0;
@@ -332,6 +396,22 @@ select {
   border: 1px solid #bfdbfe;
   padding: 2px 9px;
   border-radius: 999px;
+}
+.post-source {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.source-api {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+.source-local {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
 }
 .post-time {
   color: #64748b;

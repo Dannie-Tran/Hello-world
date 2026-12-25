@@ -5,7 +5,14 @@ import UncontrolledPostForm from "./components/UncontrolledPostForm";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import { TOPICS, initialPosts } from "./data/posts";
+import { getPosts, sendPost } from "./services/postService";
 import { formatCurrentTime } from "./utils/postUtils";
+
+function mergeApiPosts(currentPosts, apiPosts) {
+  const existingIds = new Set(currentPosts.map((post) => post.id));
+  const uniqueApiPosts = apiPosts.filter((post) => !existingIds.has(post.id));
+  return [...currentPosts, ...uniqueApiPosts];
+}
 
 function App() {
   const [posts, setPosts] = useState(initialPosts);
@@ -14,8 +21,41 @@ function App() {
   const [formMode, setFormMode] = useState("controlled");
   const [selectedTopic, setSelectedTopic] = useState("Tất cả");
   const [likedOnly, setLikedOnly] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [reloading, setReloading] = useState(false);
+  const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
 
   console.log("Render App");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadPosts() {
+      try {
+        setLoading(true);
+        setError("");
+        const apiPosts = await getPosts(controller.signal);
+        setPosts((current) => mergeApiPosts(current, apiPosts));
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadPosts();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    document.title = `Letters Social Mini - ${posts.length} bài viết`;
+  }, [posts.length]);
 
   function handleLike(id) {
     setPosts((current) =>
@@ -31,27 +71,50 @@ function App() {
     );
   }
 
-  function handleAddPost({ author, topic, content }) {
-    const newPost = {
-      id: Date.now(),
-      author,
-      time: formatCurrentTime(),
-      topic,
-      content,
-      likes: 0,
-      liked: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
+  async function handleReloadApi() {
+    try {
+      setReloading(true);
+      setError("");
+      const apiPosts = await getPosts();
+      setPosts((current) => mergeApiPosts(current, apiPosts));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setReloading(false);
+    }
+  }
+
+  async function handleAddPost(newPost) {
+    try {
+      setSending(true);
+      setSendError("");
+      await sendPost(newPost);
+      const localPost = {
+        id: `local-${Date.now()}`,
+        time: formatCurrentTime(),
+        ...newPost,
+        likes: 0,
+        liked: false,
+        comments: [],
+      };
+      setPosts((current) => [localPost, ...current]);
+      setShowForm(false);
+      setShowFeed(true);
+      setSelectedTopic("Tất cả");
+      setLikedOnly(false);
+      return true;
+    } catch (err) {
+      setSendError(err.message);
+      return false;
+    } finally {
+      setSending(false);
+    }
   }
 
   function handleResetFilters() {
     setSelectedTopic("Tất cả");
     setLikedOnly(false);
   }
-
-  useEffect(() => {
-    document.title = `Letters Social - ${posts.length} bài viết`;
-  }, [posts.length]);
 
   const filteredPosts = posts.filter(
     (post) =>
@@ -60,6 +123,10 @@ function App() {
   );
 
   const hasActiveFilter = selectedTopic !== "Tất cả" || likedOnly;
+  const apiPostCount = posts.filter((post) =>
+    String(post.id).startsWith("api-")
+  ).length;
+  const localPostCount = posts.length - apiPostCount;
 
   return (
     <div className="app-layout">
@@ -67,7 +134,13 @@ function App() {
       <main className="page">
         <div className="toolbar">
           <div className="toolbar-actions">
-            <button type="button" onClick={() => setShowForm((v) => !v)}>
+            <button
+              type="button"
+              onClick={() => {
+                setSendError("");
+                setShowForm((v) => !v);
+              }}
+            >
               {showForm ? "Đóng biểu mẫu" : "Tạo bài viết"}
             </button>
             <button
@@ -76,6 +149,14 @@ function App() {
               onClick={() => setShowFeed((prev) => !prev)}
             >
               {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
+            </button>
+            <button
+              type="button"
+              className="btn-outline"
+              disabled={loading || reloading}
+              onClick={handleReloadApi}
+            >
+              {reloading ? "Đang tải lại..." : "Tải lại từ API"}
             </button>
           </div>
           <span className="student-name">TRẦN THANH ĐẠT</span>
@@ -107,10 +188,21 @@ function App() {
               </div>
             </div>
 
+            {sending && (
+              <p className="api-status" role="status">
+                Đang gửi bài viết...
+              </p>
+            )}
+            {sendError && (
+              <p className="api-error" role="alert">
+                {sendError}
+              </p>
+            )}
+
             {formMode === "controlled" ? (
-              <PostForm onAddPost={handleAddPost} />
+              <PostForm onAddPost={handleAddPost} sending={sending} />
             ) : (
-              <UncontrolledPostForm onAddPost={handleAddPost} />
+              <UncontrolledPostForm onAddPost={handleAddPost} sending={sending} />
             )}
           </section>
         )}
@@ -157,7 +249,40 @@ function App() {
               </button>
             )}
           </div>
+
+          <div className="source-summary">
+            {localPostCount > 0 && (
+              <span className="source-chip chip-local">
+                Bài cục bộ: {localPostCount}
+              </span>
+            )}
+            {apiPostCount > 0 ? (
+              <span className="source-chip chip-api">
+                Bài từ API: {apiPostCount}
+              </span>
+            ) : (
+              !loading && (
+                <span className="source-chip chip-muted">
+                  Chưa có bài từ API
+                </span>
+              )
+            )}
+          </div>
         </section>
+
+        {(loading || reloading) && (
+          <p className="api-status" role="status">
+            {reloading
+              ? "Đang tải lại bài viết từ API..."
+              : "Đang tải bài viết từ API..."}
+          </p>
+        )}
+
+        {error && (
+          <p className="api-error" role="alert">
+            {error}. Đang dùng dữ liệu mẫu.
+          </p>
+        )}
 
         {showFeed ? (
           <NewsFeed posts={filteredPosts} onLike={handleLike} />

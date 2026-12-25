@@ -1,4 +1,4 @@
-name: Deploy React app to GitHub Pages
+name: Deploy Letters Social Mini to GitHub Pages
 
 on:
   push:
@@ -27,32 +27,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            react-tranthanhdat/package-lock.json
-            letters-social/package-lock.json
+          cache-dependency-path: letters-social/package-lock.json
 
-      - name: Install react-tranthanhdat dependencies
-        working-directory: react-tranthanhdat
-        run: npm ci
-
-      - name: Build react-tranthanhdat
-        working-directory: react-tranthanhdat
-        run: npm run build
-
-      - name: Install letters-social dependencies
+      - name: Install dependencies
         working-directory: letters-social
         run: npm ci
 
-      - name: Build letters-social
+      - name: Build
         working-directory: letters-social
         run: npm run build
-
-      - name: Combine site artifacts
-        run: |
-          rm -rf _site
-          mkdir -p _site/letters-social
-          cp -r react-tranthanhdat/dist/* _site/
-          cp -r letters-social/dist/* _site/letters-social/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -60,7 +43,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: letters-social/dist
 
   deploy:
     environment:

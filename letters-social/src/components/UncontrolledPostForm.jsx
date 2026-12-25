@@ -8,7 +8,8 @@ import {
   validatePost,
 } from "../utils/postUtils";
 
-function UncontrolledPostForm({ onAddPost }) {
+function UncontrolledPostForm({ onAddPost, sending = false }) {
+  const formRef = useRef(null);
   const authorRef = useRef(null);
   const topicRef = useRef(null);
   const contentRef = useRef(null);
@@ -17,7 +18,7 @@ function UncontrolledPostForm({ onAddPost }) {
 
   console.log("Render UncontrolledPostForm (useRef)");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const rawAuthor = authorRef.current?.value ?? "";
     const selectedTopic = topicRef.current?.value ?? TOPICS[0];
@@ -30,32 +31,33 @@ function UncontrolledPostForm({ onAddPost }) {
       return;
     }
 
-    onAddPost({
+    setErrors({});
+    // Chỉ reset Form sau khi gửi POST thành công; nếu lỗi giữ nguyên nội dung để thử lại
+    const success = await onAddPost({
       author: result.cleanAuthor,
       topic: selectedTopic,
       content: result.cleanContent,
     });
 
-    e.currentTarget.reset();
-    setErrors({});
-    setStatusMessage(
-      result.wasSanitized
-        ? "Đã chuẩn hóa dữ liệu (useRef) và đăng bài thành công!"
-        : "Đã đăng bài viết bằng Uncontrolled Form (useRef)!"
-    );
-    authorRef.current?.focus();
+    if (success) {
+      formRef.current?.reset();
+      setStatusMessage(
+        result.wasSanitized
+          ? "Đã chuẩn hóa dữ liệu (useRef) và gửi bài thành công!"
+          : "Đã gửi bài viết bằng Uncontrolled Form (useRef)!"
+      );
+      authorRef.current?.focus();
+    }
   }
 
   function handleReset() {
-    if (authorRef.current) authorRef.current.value = "";
-    if (topicRef.current) topicRef.current.value = TOPICS[0];
-    if (contentRef.current) contentRef.current.value = "";
+    formRef.current?.reset();
     setErrors({});
     setStatusMessage("");
   }
 
   return (
-    <form className="post-form" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="post-form" onSubmit={handleSubmit} noValidate>
       <p className="mode-note">
         <strong>Uncontrolled (useRef):</strong> DOM giữ giá trị input; không re-render khi đang gõ, chỉ đọc <code>ref.current.value</code> lúc bấm đăng.
       </p>
@@ -73,6 +75,7 @@ function UncontrolledPostForm({ onAddPost }) {
             type="text"
             ref={authorRef}
             defaultValue=""
+            disabled={sending}
             placeholder="Nhập tên tác giả (đọc qua useRef)..."
             className={errors.author ? "input-error" : ""}
           />
@@ -83,7 +86,12 @@ function UncontrolledPostForm({ onAddPost }) {
           <div className="label-row">
             <label htmlFor="uncontrolled-topic">Chủ đề</label>
           </div>
-          <select id="uncontrolled-topic" ref={topicRef} defaultValue={TOPICS[0]}>
+          <select
+            id="uncontrolled-topic"
+            ref={topicRef}
+            defaultValue={TOPICS[0]}
+            disabled={sending}
+          >
             {TOPICS.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -105,6 +113,7 @@ function UncontrolledPostForm({ onAddPost }) {
           rows={3}
           ref={contentRef}
           defaultValue=""
+          disabled={sending}
           placeholder="Nhập nội dung bài viết (thử gõ thẻ <b>HTML</b> để kiểm tra lọc)..."
           className={errors.content ? "input-error" : ""}
         />
@@ -112,8 +121,15 @@ function UncontrolledPostForm({ onAddPost }) {
       </div>
 
       <div className="form-actions">
-        <button type="submit">Đăng bài viết</button>
-        <button type="button" className="btn-secondary" onClick={handleReset}>
+        <button type="submit" disabled={sending}>
+          {sending ? "Đang gửi..." : "Đăng bài viết"}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          disabled={sending}
+          onClick={handleReset}
+        >
           Xóa nhập
         </button>
       </div>

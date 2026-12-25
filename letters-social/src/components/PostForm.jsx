@@ -8,7 +8,7 @@ import {
   validatePost,
 } from "../utils/postUtils";
 
-function PostForm({ onAddPost }) {
+function PostForm({ onAddPost, sending = false }) {
   const [author, setAuthor] = useState("");
   const [topic, setTopic] = useState(TOPICS[0]);
   const [content, setContent] = useState("");
@@ -37,7 +37,7 @@ function PostForm({ onAddPost }) {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const result = validatePost({ author, content });
 
@@ -47,21 +47,24 @@ function PostForm({ onAddPost }) {
       return;
     }
 
-    onAddPost({
+    setErrors({});
+    // Chỉ reset Form sau khi gửi POST thành công; nếu lỗi giữ nguyên dữ liệu để thử lại
+    const success = await onAddPost({
       author: result.cleanAuthor,
       topic,
       content: result.cleanContent,
     });
 
-    setAuthor("");
-    setTopic(TOPICS[0]);
-    setContent("");
-    setErrors({});
-    setStatusMessage(
-      result.wasSanitized
-        ? "Đã chuẩn hóa dữ liệu (lọc HTML/khoảng trắng thừa) và đăng bài thành công!"
-        : "Đã đăng bài viết mới lên bảng tin!"
-    );
+    if (success) {
+      setAuthor("");
+      setTopic(TOPICS[0]);
+      setContent("");
+      setStatusMessage(
+        result.wasSanitized
+          ? "Đã chuẩn hóa dữ liệu (lọc HTML/khoảng trắng thừa) và gửi bài thành công!"
+          : "Đã gửi bài viết mới lên bảng tin!"
+      );
+    }
   }
 
   function handleReset() {
@@ -94,6 +97,7 @@ function PostForm({ onAddPost }) {
             type="text"
             value={author}
             onChange={handleAuthorChange}
+            disabled={sending}
             placeholder={`VD: Trần Thanh Đạt (${AUTHOR_MIN}-${AUTHOR_MAX} ký tự)`}
             className={errors.author ? "input-error" : ""}
           />
@@ -107,6 +111,7 @@ function PostForm({ onAddPost }) {
           <select
             id="controlled-topic"
             value={topic}
+            disabled={sending}
             onChange={(e) => setTopic(e.target.value)}
           >
             {TOPICS.map((item) => (
@@ -130,6 +135,7 @@ function PostForm({ onAddPost }) {
           rows={3}
           value={content}
           onChange={handleContentChange}
+          disabled={sending}
           placeholder={`Chia sẻ cảm nghĩ của bạn (${CONTENT_MIN}-${CONTENT_MAX} ký tự, bài > 120 ký tự sẽ có nút Xem thêm)...`}
           className={errors.content ? "input-error" : ""}
         />
@@ -137,8 +143,15 @@ function PostForm({ onAddPost }) {
       </div>
 
       <div className="form-actions">
-        <button type="submit">Đăng bài viết</button>
-        <button type="button" className="btn-secondary" onClick={handleReset}>
+        <button type="submit" disabled={sending}>
+          {sending ? "Đang gửi..." : "Đăng bài viết"}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          disabled={sending}
+          onClick={handleReset}
+        >
           Xóa nhập
         </button>
       </div>

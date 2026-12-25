@@ -3,6 +3,7 @@ import { useState } from "react";
 function PostCard({ post, onLike }) {
   const [expanded, setExpanded] = useState(false);
   const isLongPost = post.content.length > 120;
+  const isApiPost = String(post.id).startsWith("api-");
 
   console.log("Render PostCard:", post.id);
 
@@ -12,6 +13,9 @@ function PostCard({ post, onLike }) {
         <div className="post-author-group">
           <strong>{post.author}</strong>
           {post.topic && <span className="post-topic">{post.topic}</span>}
+          <span className={isApiPost ? "post-source source-api" : "post-source source-local"}>
+            {isApiPost ? "API" : "Cục bộ"}
+          </span>
         </div>
         <span className="post-time">{post.time}</span>
       </div>
