@@ -62,6 +62,87 @@ export function ChristmasLights() {
   );
 }
 
+export function BrandLogo({ className = "brand-logo" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 88 88"
+      fill="none"
+      role="img"
+      aria-label="Logo Letters Social Mini"
+    >
+      <defs>
+        <linearGradient id="lsmBgGrad" x1="10" y1="6" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#dc2626" />
+          <stop offset="58%" stopColor="#991b1b" />
+          <stop offset="100%" stopColor="#14532d" />
+        </linearGradient>
+        <linearGradient id="lsmGoldGrad" x1="8" y1="8" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="50%" stopColor="#facc15" />
+          <stop offset="100%" stopColor="#ca8a04" />
+        </linearGradient>
+        <linearGradient id="lsmEnvGrad" x1="44" y1="28" x2="44" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#e2e8f0" />
+        </linearGradient>
+        <linearGradient id="lsmFlapGrad" x1="44" y1="28" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fffbeb" />
+          <stop offset="100%" stopColor="#f1f5f9" />
+        </linearGradient>
+      </defs>
+
+      <rect x="4" y="4" width="80" height="80" rx="22" fill="url(#lsmBgGrad)" stroke="url(#lsmGoldGrad)" strokeWidth="3" />
+      <rect x="9" y="9" width="70" height="70" rx="17" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1.2" />
+
+      <path
+        d="M21 13 L22.6 17.4 L27 19 L22.6 20.6 L21 25 L19.4 20.6 L15 19 L19.4 17.4 Z"
+        fill="#fef08a"
+      />
+      <circle cx="31" cy="17" r="1.5" fill="#fde68a" opacity="0.85" />
+      <circle cx="17" cy="28" r="1.3" fill="#ffffff" opacity="0.7" />
+
+      <path
+        d="M24 29 H64 A5 5 0 0 1 69 34 V56 A5 5 0 0 1 64 61 H35 L23.5 69.5 C22.5 70.2 21.3 69.4 21.6 68.2 L23.6 61 H24 A5 5 0 0 1 19 56 V34 A5 5 0 0 1 24 29 Z"
+        fill="url(#lsmEnvGrad)"
+        stroke="#cbd5e1"
+        strokeWidth="1"
+      />
+      <path d="M21 59 L38 45" stroke="#cbd5e1" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M67 59 L50 45" stroke="#cbd5e1" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M20.5 31.5 L44 48.5 L67.5 31.5"
+        fill="url(#lsmFlapGrad)"
+        stroke="#cbd5e1"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+
+      <circle cx="44" cy="48" r="8.5" fill="#dc2626" stroke="url(#lsmGoldGrad)" strokeWidth="2" />
+      <path
+        d="M44 52.3 C44 52.3 39.2 49.3 39.2 46.5 C39.2 45 40.3 44 41.7 44 C42.7 44 43.5 44.5 44 45.3 C44.5 44.5 45.3 44 46.3 44 C47.7 44 48.8 45 48.8 46.5 C48.8 49.3 44 52.3 44 52.3 Z"
+        fill="#ffffff"
+      />
+
+      <path
+        d="M65 21 C60 15 62 9 68 8 C70 13 69 18 65 21 Z"
+        fill="#22c55e"
+        stroke="#14532d"
+        strokeWidth="1"
+      />
+      <path
+        d="M67 22 C73 18 79 20 80 26 C75 28 70 26 67 22 Z"
+        fill="#16a34a"
+        stroke="#14532d"
+        strokeWidth="1"
+      />
+      <circle cx="66.5" cy="21.5" r="3" fill="#ef4444" stroke="#fef08a" strokeWidth="0.8" />
+      <circle cx="71" cy="18.5" r="2.4" fill="#dc2626" stroke="#fef08a" strokeWidth="0.7" />
+      <circle cx="62.5" cy="18.8" r="2.2" fill="#f87171" stroke="#fef08a" strokeWidth="0.7" />
+    </svg>
+  );
+}
+
 export function ChristmasTreeIcon({ className = "xmas-tree-icon" }) {
   return (
     <svg className={className} viewBox="0 0 36 40" fill="none" aria-hidden="true">

@@ -1,4 +1,4 @@
-import { ChristmasLights, ChristmasTreeIcon } from "./ChristmasDecor";
+import { BrandLogo, ChristmasLights, ChristmasTreeIcon } from "./ChristmasDecor";
 
 function Header({ theme, onToggleTheme, snowEnabled, onToggleSnow }) {
   return (
@@ -7,9 +7,12 @@ function Header({ theme, onToggleTheme, snowEnabled, onToggleSnow }) {
       <div className="header-inner">
         <div className="header-title-row">
           <ChristmasTreeIcon />
-          <div>
-            <h1>Letters Social Mini</h1>
-            <p>Bảng tin lớp Ứng dụng Web · Chúc Mừng Giáng Sinh An Lành</p>
+          <div className="brand-lockup">
+            <BrandLogo />
+            <div className="brand-text">
+              <h1>Letters Social Mini</h1>
+              <p>Bảng tin lớp Ứng dụng Web · Chúc Mừng Giáng Sinh An Lành</p>
+            </div>
           </div>
           <ChristmasTreeIcon />
         </div>
