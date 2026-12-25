@@ -6,8 +6,9 @@ export const initialPosts = [
     author: "Nguyễn Minh Anh",
     time: "08:30",
     topic: "Học tập",
-    content: "Hôm nay bắt đầu học React!",
-    likes: 4,
+    content:
+      "Chúc cả lớp Ứng dụng Web một mùa Giáng Sinh an lành, ấm áp và code React mượt mà không còn bug nhé!",
+    likes: 8,
     liked: false,
   },
   {
@@ -16,8 +17,8 @@ export const initialPosts = [
     time: "09:15",
     topic: "Học tập",
     content:
-      "Mình vừa tạo Component đầu tiên và tìm hiểu cách truyền dữ liệu từ cha xuống con qua Props. Khi tách nhỏ giao diện thành Header, PostCard, NewsFeed và Footer, mã nguồn trở nên gọn gàng, dễ đọc và dễ nâng cấp hơn rất nhiều ở các buổi thực hành tiếp theo.",
-    likes: 7,
+      "Đêm Giáng Sinh năm nay vừa bật nhạc Jingle Bells vừa hoàn thiện dự án Letters Social Mini với React và Vite. Thật thú vị khi tự tay xây dựng Component, Props, State, Conditional Rendering và kết nối REST API, nhìn giao diện tuyết rơi lung linh trên trình duyệt cảm thấy công sức học tập cả học kỳ thật xứng đáng!",
+    likes: 12,
     liked: false,
   },
   {
@@ -25,8 +26,9 @@ export const initialPosts = [
     author: "Lê Hoài Nam",
     time: "10:00",
     topic: "Công nghệ",
-    content: "Props giúp tái sử dụng giao diện cực kỳ tiện lợi trong React.",
-    likes: 2,
+    content:
+      "Thử bật chế độ Đêm Giáng Sinh và ngắm hiệu ứng tuyết rơi cùng dây đèn nháy trên web — nhìn lung linh như phố Noel thật!",
+    likes: 6,
     liked: false,
   },
   {
@@ -35,8 +37,8 @@ export const initialPosts = [
     time: "11:20",
     topic: "Công nghệ",
     content:
-      "State thay đổi thì giao diện tự động cập nhật lại theo dữ liệu mới. Hôm nay mình học thêm Conditional Rendering với câu lệnh if trước return, toán tử ba ngôi (? :) và toán tử && để ẩn hiện biểu mẫu, thu gọn bài viết dài và lọc bài theo chủ đề rất linh hoạt.",
-    likes: 9,
+      "Mình vừa tìm hiểu cách kết hợp React useEffect, AbortController để tải dữ liệu REST API an toàn và làm hiệu ứng dây đèn nháy Noel cùng tuyết rơi bằng CSS animation. Nhờ có nút chuyển đổi chế độ Sáng/Tối và lọc chủ đề, mọi người có thể thoải mái chia sẻ lời chúc Giáng Sinh mà giao diện vẫn gọn đẹp trên mọi màn hình.",
+    likes: 15,
     liked: false,
   },
   {
@@ -44,8 +46,9 @@ export const initialPosts = [
     author: "Võ Gia Huy",
     time: "13:45",
     topic: "Chia sẻ",
-    content: "Cùng xây dựng Letters Social Mini thật chỉn chu nhé mọi người!",
-    likes: 3,
+    content:
+      "Giáng Sinh an lành! Chúc thầy và các bạn thật nhiều niềm vui, sức khỏe và đạt điểm cao trong môn Ứng dụng Web!",
+    likes: 10,
     liked: false,
   },
 ];

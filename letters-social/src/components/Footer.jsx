@@ -11,13 +11,13 @@ function Footer() {
     const cleaned = sanitizeText(feedbackRef.current?.value ?? "");
 
     if (!cleaned) {
-      setFeedbackError("Vui lòng nhập nội dung góp ý trước khi gửi.");
+      setFeedbackError("Vui lòng nhập lời chúc hoặc góp ý trước khi gửi.");
       setFeedbackNotice("");
       return;
     }
 
     setFeedbackError("");
-    setFeedbackNotice(`Cảm ơn góp ý của bạn: "${cleaned}"`);
+    setFeedbackNotice(`🎄 Cảm ơn góp ý Giáng Sinh của bạn: "${cleaned}"`);
     e.currentTarget.reset();
   }
 
@@ -25,18 +25,20 @@ function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <form className="footer-feedback" onSubmit={handleFeedbackSubmit} noValidate>
-          <label htmlFor="footer-feedback-input">Góp ý nhanh:</label>
+          <label htmlFor="footer-feedback-input">🎁 Góp ý &amp; Lời chúc:</label>
           <input
             id="footer-feedback-input"
             type="text"
             ref={feedbackRef}
-            placeholder="Nhập góp ý cho Letters Social Mini..."
+            placeholder="Gửi góp ý hoặc lời chúc Giáng Sinh..."
           />
           <button type="submit">Gửi góp ý</button>
         </form>
         {feedbackError && <p className="field-error footer-msg">{feedbackError}</p>}
         {feedbackNotice && <p className="form-success footer-msg">{feedbackNotice}</p>}
-        <p className="footer-copy">© 2026 | Letters Social Mini — TRẦN THANH ĐẠT</p>
+        <p className="footer-copy">
+          ❄ © 2026 | Letters Social Mini — TRẦN THANH ĐẠT · Merry Christmas ❄
+        </p>
       </div>
     </footer>
   );

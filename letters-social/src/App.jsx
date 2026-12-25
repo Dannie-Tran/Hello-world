@@ -4,6 +4,7 @@ import PostForm from "./components/PostForm";
 import UncontrolledPostForm from "./components/UncontrolledPostForm";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
+import Snowfall from "./components/Snowfall";
 import { TOPICS, initialPosts } from "./data/posts";
 import { getPosts, sendPost } from "./services/postService";
 import { formatCurrentTime } from "./utils/postUtils";
@@ -12,6 +13,16 @@ function mergeApiPosts(currentPosts, apiPosts) {
   const existingIds = new Set(currentPosts.map((post) => post.id));
   const uniqueApiPosts = apiPosts.filter((post) => !existingIds.has(post.id));
   return [...currentPosts, ...uniqueApiPosts];
+}
+
+function getInitialTheme() {
+  try {
+    const saved = localStorage.getItem("letters-social-theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
+  }
+  return "dark";
 }
 
 function App() {
@@ -26,8 +37,19 @@ function App() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [snowEnabled, setSnowEnabled] = useState(true);
 
   console.log("Render App");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("letters-social-theme", theme);
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn localStorage
+    }
+  }, [theme]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,6 +78,10 @@ function App() {
   useEffect(() => {
     document.title = `Letters Social Mini - ${posts.length} bài viết`;
   }, [posts.length]);
+
+  function handleToggleTheme() {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }
 
   function handleLike(id) {
     setPosts((current) =>
@@ -129,8 +155,15 @@ function App() {
   const localPostCount = posts.length - apiPostCount;
 
   return (
-    <div className="app-layout">
-      <Header />
+    <div className="app-layout" data-theme={theme}>
+      <Snowfall enabled={snowEnabled} />
+      <Header
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        snowEnabled={snowEnabled}
+        onToggleSnow={() => setSnowEnabled((v) => !v)}
+      />
+
       <main className="page">
         <div className="toolbar">
           <div className="toolbar-actions">
@@ -141,7 +174,7 @@ function App() {
                 setShowForm((v) => !v);
               }}
             >
-              {showForm ? "Đóng biểu mẫu" : "Tạo bài viết"}
+              {showForm ? "✕ Đóng biểu mẫu" : "🎄 Tạo bài viết"}
             </button>
             <button
               type="button"
@@ -159,13 +192,13 @@ function App() {
               {reloading ? "Đang tải lại..." : "Tải lại từ API"}
             </button>
           </div>
-          <span className="student-name">TRẦN THANH ĐẠT</span>
+          <span className="student-name">🎅 TRẦN THANH ĐẠT</span>
         </div>
 
         {showForm && (
           <section className="composer-card" aria-label="Biểu mẫu đăng bài viết mới">
             <div className="composer-header">
-              <h2>Tạo bài viết mới</h2>
+              <h2>🎁 Tạo bài viết Giáng Sinh</h2>
               <div className="mode-switch" role="tablist" aria-label="Chế độ biểu mẫu">
                 <button
                   type="button"
@@ -273,8 +306,8 @@ function App() {
         {(loading || reloading) && (
           <p className="api-status" role="status">
             {reloading
-              ? "Đang tải lại bài viết từ API..."
-              : "Đang tải bài viết từ API..."}
+              ? "❄️ Đang tải lại bài viết từ API..."
+              : "❄️ Đang tải bài viết từ API..."}
           </p>
         )}
 
@@ -295,6 +328,7 @@ function App() {
           </div>
         )}
       </main>
+
       <Footer />
     </div>
   );
